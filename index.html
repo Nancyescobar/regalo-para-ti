@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  
+  <!-- Meta para WhatsApp y redes sociales -->
+  <meta property="og:title" content="¿La persona perfecta existe?" />
+  <meta property="og:description" content="Una sorpresa especial... solo para ti ❤️" />
+  <meta property="og:image" content="images/ella.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tudominio.com/tucarpeta/" />
+
+  <title>¿La persona perfecta existe?</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #000;
+      color: #fff;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #starsCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      text-align: center;
+      padding: 20px;
+      z-index: 10;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 40px;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+      letter-spacing: 1.5px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 25px;
+    }
+
+    button {
+      padding: 14px 32px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    #seguirBtn {
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: white;
+      box-shadow: 0 0 20px rgba(37, 117, 252, 0.5);
+    }
+
+    #seguirBtn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 30px rgba(37, 117, 252, 0.8);
+    }
+
+    #cancelarBtn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ccc;
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    #cancelarBtn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Pantalla de mensaje */
+    #mensajeSection {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    #mensajeSection h2 {
+      font-size: 2.2rem;
+      margin-bottom: 25px;
+      color: #64f3ff;
+    }
+
+    #mensajeSection p {
+      font-size: 1.3rem;
+      line-height: 1.7;
+      margin-bottom: 30px;
+      color: #e0e0e0;
+    }
+
+    #imagenPersonalizada {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 12px;
+      box-shadow: 0 0 30px rgba(100, 243, 255, 0.3);
+      margin-top: 20px;
+    }
+
+    /* Ocultar controles de audio (opcional) */
+    audio {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: -10;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+      button {
+        padding: 12px 24px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fondo de estrellas -->
+  <canvas id="starsCanvas"></canvas>
+
+  <!-- Música de fondo -->
+  <audio id="musicaFondo" loop preload="auto">
+    <source src="music/sabes.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
+  <!-- Primera pantalla -->
+  <div class="container" id="inicioSection">
+    <h1>¿LA PERSONA PERFECTA SI EXISTE?</h1>
+    <div class="buttons">
+      <button id="seguirBtn">Seguir</button>
+      <button id="cancelarBtn">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Segunda pantalla (mensaje) -->
+  <div class="container" id="mensajeSection">
+    <h2>Para ti, que siempre estuviste ahí...</h2>
+    <p>
+      Quiero agradecerte por tu paciencia, tu apoyo incondicional y por creer en mí incluso cuando yo dudaba de mí mismo. 
+      Eres esa luz en medio de la oscuridad, esa calma en medio de la tormenta. 
+      No eres perfecta... pero para mí, eres exactamente lo que necesitaba. 
+      Gracias por ser tú.
+    </p>
+    <!-- Imagen corregida -->
+    <img id="imagenPersonalizada" src="images/ella.png" alt="Para ti ❤️">
+  </div>
+
+  <script>
+    // --- FONDO DE ESTRELLAS ANIMADO ---
+    const canvas = document.getElementById('starsCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const stars = [];
+    const numStars = 1500;
+
+    for (let i = 0; i < numStars; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 1.2,
+        alpha: Math.random(),
+        speed: Math.random() * 0.02 + 0.005,
+        twinkleSpeed: Math.random() * 0.02
+      });
+    }
+
+    function drawStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      stars.forEach(star => {
+        star.alpha += star.twinkleSpeed;
+        if (star.alpha > 1 || star.alpha < 0) star.twinkleSpeed *= -1;
+
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${Math.abs(Math.sin(star.alpha))})`;
+        ctx.fill();
+      });
+
+      requestAnimationFrame(drawStars);
+    }
+
+    drawStars();
+
+    // --- MÚSICA ---
+    const musica = document.getElementById('musicaFondo');
+
+    // Función para intentar reproducir
+    function intentarReproducir() {
+      musica.play().catch(e => console.log("Autoplay bloqueado:", e));
+    }
+
+    // Escuchar clic en toda la página (una sola vez)
+    document.addEventListener('click', intentarReproducir, { once: true });
+
+    // --- BOTONES ---
+    document.getElementById('cancelarBtn').addEventListener('click', () => {
+      if (confirm('¿Seguro que deseas salir?')) {
+        window.location.href = 'about:blank';
+      }
+    });
+
+    document.getElementById('seguirBtn').addEventListener('click', () => {
+      const pass = prompt('Ingresa la contraseña:');
+      if (pass === '2003') {
+        document.getElementById('inicioSection').style.display = 'none';
+        document.getElementById('mensajeSection').style.display = 'flex';
+        // Asegurar reproducción al mostrar el mensaje
+        intentarReproducir();
+      } else {
+        alert('Contraseña incorrecta. Inténtalo de nuevo.');
+      }
+    });
+  </script>
+</body>
+</html>
